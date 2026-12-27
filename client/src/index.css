@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-pitch-bg: #060B14;
+  --color-pitch-card: #0D1526;
+  --color-pitch-surface: #121E35;
+  --color-pitch-border: #1E2D4A;
+  --color-pitch-green: #10B981;
+  --color-pitch-neon: #22C55E;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #060B14;
+    color: #F1F5F9;
+    font-family: var(--font-sans);
+  }
+
+  /* Custom sleek scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A1120;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1E2D4A;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2C4166;
+  }
+}
+
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.15); }
+}
+
+.animate-pulse-live {
+  animation: pulse-live 1.6s ease-in-out infinite;
+}
+
+@keyframes slide-in-ball {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-in-ball {
+  animation: slide-in-ball 0.28s ease-out;
+}

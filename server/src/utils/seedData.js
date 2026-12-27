@@ -1,0 +1,123 @@
+export const DEMO_MATCH_ID = 'demo';
+
+export const TEAM_A = {
+  name: 'India XI',
+  shortName: 'IND',
+  color: '#10B981',
+  batters: [
+    'Rohit Sharma',
+    'Yashasvi Jaiswal',
+    'Virat Kohli',
+    'Suryakumar Yadav',
+    'Rishabh Pant',
+    'Hardik Pandya',
+    'Ravindra Jadeja',
+    'Axar Patel',
+    'Jasprit Bumrah',
+    'Arshdeep Singh',
+    'Kuldeep Yadav',
+  ],
+  bowlers: [
+    'Jasprit Bumrah',
+    'Arshdeep Singh',
+    'Hardik Pandya',
+    'Kuldeep Yadav',
+    'Axar Patel',
+    'Ravindra Jadeja',
+  ],
+};
+
+export const TEAM_B = {
+  name: 'Australia XI',
+  shortName: 'AUS',
+  color: '#F59E0B',
+  batters: [
+    'Travis Head',
+    'Mitchell Marsh',
+    'Glenn Maxwell',
+    'Marcus Stoinis',
+    'Josh Inglis',
+    'Tim David',
+    'Matthew Wade',
+    'Pat Cummins',
+    'Mitchell Starc',
+    'Adam Zampa',
+    'Josh Hazlewood',
+  ],
+  bowlers: [
+    'Mitchell Starc',
+    'Josh Hazlewood',
+    'Pat Cummins',
+    'Adam Zampa',
+    'Glenn Maxwell',
+    'Marcus Stoinis',
+  ],
+};
+
+export function createInitialDemoMatch() {
+  return {
+    matchId: DEMO_MATCH_ID,
+    title: 'India XI vs Australia XI — T20 Championship Live',
+    format: 'T20',
+    venue: 'Wankhede Stadium, Mumbai',
+    status: 'live',
+    oversLimit: 20,
+    teamA: { name: TEAM_A.name, shortName: TEAM_A.shortName, color: TEAM_A.color },
+    teamB: { name: TEAM_B.name, shortName: TEAM_B.shortName, color: TEAM_B.color },
+    currentInnings: 1,
+    target: null,
+    lastSeq: 0,
+    winner: null,
+    resultText: '',
+    innings: [
+      {
+        inningsNumber: 1,
+        battingTeam: TEAM_A.shortName,
+        bowlingTeam: TEAM_B.shortName,
+        runs: 0,
+        wickets: 0,
+        legalBalls: 0,
+        extras: { wides: 0, noBalls: 0, byes: 0, legByes: 0, total: 0 },
+        currentStriker: TEAM_A.batters[0],
+        currentNonStriker: TEAM_A.batters[1],
+        currentBowler: TEAM_B.bowlers[0],
+        nextBatterIndex: 2,
+        battingOrder: TEAM_A.batters,
+        bowlingLineup: TEAM_B.bowlers,
+        battingStats: [
+          { name: TEAM_A.batters[0], runs: 0, balls: 0, fours: 0, sixes: 0, isOut: false, dismissalText: '' },
+          { name: TEAM_A.batters[1], runs: 0, balls: 0, fours: 0, sixes: 0, isOut: false, dismissalText: '' },
+        ],
+        bowlingStats: [
+          { name: TEAM_B.bowlers[0], legalBalls: 0, runs: 0, wickets: 0, wides: 0, noBalls: 0 },
+        ],
+        overSummaries: [],
+        fallOfWickets: [],
+      },
+      {
+        inningsNumber: 2,
+        battingTeam: TEAM_B.shortName,
+        bowlingTeam: TEAM_A.shortName,
+        runs: 0,
+        wickets: 0,
+        legalBalls: 0,
+        extras: { wides: 0, noBalls: 0, byes: 0, legByes: 0, total: 0 },
+        currentStriker: TEAM_B.batters[0],
+        currentNonStriker: TEAM_B.batters[1],
+        currentBowler: TEAM_A.bowlers[0],
+        nextBatterIndex: 2,
+        battingOrder: TEAM_B.batters,
+        bowlingLineup: TEAM_A.bowlers,
+        battingStats: [
+          { name: TEAM_B.batters[0], runs: 0, balls: 0, fours: 0, sixes: 0, isOut: false, dismissalText: '' },
+          { name: TEAM_B.batters[1], runs: 0, balls: 0, fours: 0, sixes: 0, isOut: false, dismissalText: '' },
+        ],
+        bowlingStats: [
+          { name: TEAM_A.bowlers[0], legalBalls: 0, runs: 0, wickets: 0, wides: 0, noBalls: 0 },
+        ],
+        overSummaries: [],
+        fallOfWickets: [],
+      },
+    ],
+  };
+}
