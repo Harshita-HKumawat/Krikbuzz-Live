@@ -56,6 +56,31 @@ test('GET /api/health returns healthy status', async (t) => {
   assert.equal(res.body.database, 'connected');
 });
 
+test('CORS allows production Vercel origin preflight and rejects unknown origins', async (t) => {
+  if (!dbAvailable) return t.skip('MongoDB unavailable');
+
+  const allowedOrigin = 'https://krikbuzz-live-blush-theta.vercel.app';
+  const preflight = await request(baseUrl)
+    .options('/api/auth/login')
+    .set('Origin', allowedOrigin)
+    .set('Access-Control-Request-Method', 'POST')
+    .set('Access-Control-Request-Headers', 'Content-Type, Authorization');
+
+  assert.equal(preflight.status, 204);
+  assert.equal(preflight.headers['access-control-allow-origin'], allowedOrigin);
+  assert.equal(preflight.headers['access-control-allow-credentials'], 'true');
+  assert.match(preflight.headers['access-control-allow-methods'] || '', /POST/);
+  assert.match(preflight.headers['access-control-allow-headers'] || '', /Authorization/i);
+  assert.match(preflight.headers['access-control-allow-headers'] || '', /Content-Type/i);
+
+  const blocked = await request(baseUrl)
+    .options('/api/auth/login')
+    .set('Origin', 'https://evil.example.com')
+    .set('Access-Control-Request-Method', 'POST');
+
+  assert.equal(blocked.headers['access-control-allow-origin'], undefined);
+});
+
 test('POST /api/auth/signup never allows self-registering as admin', async (t) => {
   if (!dbAvailable) return t.skip('MongoDB unavailable');
   const res = await request(baseUrl).post('/api/auth/signup').send({

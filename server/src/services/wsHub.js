@@ -1,5 +1,6 @@
 import { WebSocketServer } from 'ws';
 import { Ball } from '../models/Ball.js';
+import { env } from '../config/env.js';
 
 class WsHub {
   constructor() {
@@ -18,6 +19,16 @@ class WsHub {
           socket.write('HTTP/1.1 404 Not Found\r\n\r\n');
           socket.destroy();
           return;
+        }
+
+        const origin = request.headers.origin;
+        if (origin) {
+          const normalized = origin.trim().replace(/\/+$/, '');
+          if (!env.allowedOrigins.includes(normalized)) {
+            socket.write('HTTP/1.1 403 Forbidden\r\n\r\n');
+            socket.destroy();
+            return;
+          }
         }
 
         const matchId = (url.searchParams.get('matchId') || 'demo').trim();

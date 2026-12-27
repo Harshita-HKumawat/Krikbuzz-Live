@@ -7,13 +7,30 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 
+function normalizeOrigin(value) {
+  return value.trim().replace(/\/+$/, '');
+}
+
+const PRODUCTION_FRONTEND_ORIGIN = 'https://krikbuzz-live-blush-theta.vercel.app';
+const DEV_FRONTEND_ORIGINS = ['http://localhost:5173', 'http://127.0.0.1:5173'];
+
+const configuredClientOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map(normalizeOrigin)
+  .filter(Boolean);
+
+const allowedOrigins = Array.from(
+  new Set([PRODUCTION_FRONTEND_ORIGIN, ...configuredClientOrigins, ...DEV_FRONTEND_ORIGINS])
+);
+
 export const env = {
   port: Number(process.env.PORT) || 5000,
   nodeEnv: process.env.NODE_ENV || 'development',
   mongoUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/krikbuzz_live',
   jwtSecret: process.env.JWT_SECRET || 'dev_only_krikbuzz_secret_change_in_production_2026',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  clientUrl: configuredClientOrigins[0] || PRODUCTION_FRONTEND_ORIGIN,
+  allowedOrigins,
   geminiApiKey: process.env.GEMINI_API_KEY || '',
   geminiModel: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
   autoSimulate: process.env.AUTO_SIMULATE !== 'false',
